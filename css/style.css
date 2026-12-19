@@ -1,0 +1,88 @@
+@font-face {
+  font-family: artistic;
+  src: url(/assets/fonts/ArtisticCalligraphy.ttf);
+}
+@keyframes picture{
+    from{
+        opacity: 0%;
+    }
+    to{
+        transform: rotateY(180deg);
+        opacity: 100%;
+    }
+}
+@keyframes nav-appear{
+    0%{
+        opacity: 0%;
+        right: -100px;
+    }
+    50%{
+        opacity: 70%;
+        right: 50px;
+    }
+    100%{
+        opacity: 100%;
+    }
+}
+body{
+    background-color: rgb(0, 0, 0);
+    font-family: artistic;
+}
+.nav{
+    z-index: 80;
+    backdrop-filter: blur(18px) saturate(130%);
+    background: #15191dc2;
+    border: 1px solid #c4cdda3d;
+    border-radius: 10px;
+    gap: 28px;
+    min-height: 66px;
+    padding: 7px 10px 7px 18px;
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    top: 9rem;
+    right:2rem;
+    animation-name: nav-appear;
+    animation-duration: 1.5s;
+}
+.nav__list{
+    display: flex;
+    font-size: 2.5rem;
+    flex-direction: column;
+    margin-right: 1rem;
+    padding: 2rem;
+    
+}
+a{
+    text-decoration: none;
+    color: rgb(201, 185, 142);
+    transition: 0.5s ease;
+    border-bottom: 1px hidden rgb(51, 33, 13);
+}
+
+a:hover{
+    color: rgb(252, 239, 225);
+    border-bottom: 1px solid rgb(51, 33, 13);
+}
+.container{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    justify-content: center;
+    width: 80%;
+    flex-direction: column;
+    margin: auto;
+}
+.profile_pic{
+    display: flex;
+    border-radius: 30rem;
+    transition: transform 1s ease-in-out;
+    width: 30%;
+    border: 2px solid rgb(119, 119, 119);
+    aspect-ratio: 1/1;
+     animation: picture 1s ease-in-out 1 forwards;
+     position: sticky;
+}
+.content{
+    color: white;
+    display: flex;
+}
