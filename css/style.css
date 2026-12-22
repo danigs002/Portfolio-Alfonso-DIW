@@ -1,3 +1,11 @@
+@media screen and (min-width:900px){
+    body{
+        justify-content: center;
+    }
+    .nav{
+        
+    }
+}
 @font-face {
   font-family: artistic;
   src: url(/assets/fonts/ArtisticCalligraphy.ttf);
@@ -7,7 +15,7 @@
         opacity: 0%;
     }
     to{
-        transform: rotateY(180deg);
+        transform: rotateY(360deg);
         opacity: 100%;
     }
 }
@@ -24,14 +32,34 @@
         opacity: 100%;
     }
 }
+@keyframes logo{
+    0%{
+        opacity: 0%;
+        transform: translateY(-200px);
+    }
+    20%{
+        transform: translateY(0px);
+    }
+    45%{
+        transform: translateY(-30px);
+    }
+    100%{
+
+    }
+}
+
+
 body{
-    background-color: rgb(0, 0, 0);
+    display: flex;
+    background: #fff3e6;
     font-family: artistic;
+    margin:5rem;
+    
 }
 .nav{
     z-index: 80;
     backdrop-filter: blur(18px) saturate(130%);
-    background: #15191dc2;
+    background: #4a2545bd;
     border: 1px solid #c4cdda3d;
     border-radius: 10px;
     gap: 28px;
@@ -51,38 +79,114 @@ body{
     flex-direction: column;
     margin-right: 1rem;
     padding: 2rem;
+    gap: 2rem;
     
 }
 a{
+    display: block;
     text-decoration: none;
-    color: rgb(201, 185, 142);
+    color: #4A2545;
     transition: 0.5s ease;
     border-bottom: 1px hidden rgb(51, 33, 13);
 }
 
 a:hover{
-    color: rgb(252, 239, 225);
-    border-bottom: 1px solid rgb(51, 33, 13);
+    color: rgb(253, 234, 214);
+    border-bottom: 1px solid #D49A42;
+    transform: translateX(-7px);
 }
 .container{
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
+    display: flex;
     justify-content: center;
     width: 80%;
     flex-direction: column;
-    margin: auto;
 }
 .profile_pic{
-    display: flex;
-    border-radius: 30rem;
-    transition: transform 1s ease-in-out;
-    width: 30%;
-    border: 2px solid rgb(119, 119, 119);
+    width: 100%;
+    max-width: 280px; 
+    justify-self: center;
     aspect-ratio: 1/1;
-     animation: picture 1s ease-in-out 1 forwards;
-     position: sticky;
+    object-fit: cover;
+    border-radius: 50%; 
+    border: 2px solid rgb(119, 119, 119);
+    transition: transform 1s ease-in-out;
+    animation: picture 1s ease-in-out 1 forwards;
+    grid-area: pic;
+    
 }
+
+
 .content{
-    color: white;
+    color: #4A2545;
+    display: grid;
+    grid-template-columns: 15rem 32rem;
+    grid-template-rows: auto auto auto;
+    grid-template-areas: 
+    "pic presentacion"
+    "descripcion descripcion"
+    "images images";
+    flex-direction: row; 
+    gap: 3rem;
+     
+}
+.content em{
     display: flex;
+    font-size: 3rem;
+}
+.content h2{
+  grid-area: presentacion;
+  font-size: 3rem;
+  margin: 0;
+  line-height: 1.2;
+}
+.content h3{
+    font-size: 2rem;
+    grid-area: descripcion;
+}
+.eaLogo{
+    display: none;
+    width: 4%;
+    border-radius: 10rem;
+    animation-name: logo;
+    animation-duration: 1.5s;
+    border: 1px solid grey;
+}
+.eaText{
+    font-size: 2rem;
+    border-bottom: 1px solid rgb(146, 84, 13);
+    cursor: pointer;
+}
+.eaText:hover .eaLogo {
+  display: inline;
+  cursor: pointer;
+}
+.content__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, minmax(120px, auto));
+  grid-area: images;
+  gap: 1rem; /* Añade espacio entre las fotos */
+  align-items: start; /* Evita que las tarjetas se estiren si una foto es más alta */
+}
+.content__grid article {
+  width: 100%;
+  margin: 0;
+   border-radius: 5rem;
+  background-color:#72436c;
+}
+.article__img {
+  width: 100%;
+  aspect-ratio: 9 / 16; 
+  object-fit: cover;   
+  object-position: center;
+  display: block;
+  border-radius: 1rem;
+}
+li{
+    list-style: none;
+}
+.img__caption{
+     text-align: center;
+     color:#462341;
+     font-size: 2rem;
 }
